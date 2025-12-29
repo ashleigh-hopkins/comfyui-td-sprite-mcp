@@ -43,7 +43,7 @@ class ComfyUIClient:
             logger.warning(f"Error fetching models: {e}")
             return []
 
-    def generate_image(self, prompt, width, height, workflow_id="basic_api_test", model=None, positive_suffix="", negative_suffix="", seed=None, remove_background=False, source_image=None):
+    def generate_image(self, prompt, width, height, workflow_id="basic_api_test", model=None, positive_suffix="", negative_suffix="", seed=None, remove_background=False, source_image=None, cfg=None, steps=None, controlnet_strength=None, lora_strength=None):
         try:
             import os
             script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -112,16 +112,33 @@ class ComfyUIClient:
                                 workflow[node_id]["inputs"][input_key] = f"{input_value}, {negative_suffix}"
                                 logger.info(f"Added negative_suffix to node {node_id}")
             
-            # Apply seed to KSampler node if provided
-            if seed is not None:
-                logger.info(f"Attempting to set seed {seed}...")
-                ksampler_node = next((nid for nid, n in workflow.items() if n.get("class_type") == "KSampler"), None)
-                if ksampler_node:
-                    logger.info(f"Found KSampler node: {ksampler_node}")
+            # Apply advanced parameters to KSampler if provided
+            ksampler_node = next((nid for nid, n in workflow.items() if n.get("class_type") == "KSampler"), None)
+            if ksampler_node:
+                if seed is not None:
                     workflow[ksampler_node]["inputs"]["seed"] = seed
-                    logger.info(f"Set seed {seed} on KSampler node {ksampler_node}")
-                else:
-                    logger.warning("No KSampler node found in workflow!")
+                    logger.info(f"Set seed {seed} on KSampler")
+                if cfg is not None:
+                    workflow[ksampler_node]["inputs"]["cfg"] = cfg
+                    logger.info(f"Set cfg {cfg} on KSampler")
+                if steps is not None:
+                    workflow[ksampler_node]["inputs"]["steps"] = steps
+                    logger.info(f"Set steps {steps} on KSampler")
+            
+            # Apply controlnet_strength if provided
+            if controlnet_strength is not None:
+                controlnet_apply_node = next((nid for nid, n in workflow.items() if n.get("class_type") == "ControlNetApplyAdvanced"), None)
+                if controlnet_apply_node:
+                    workflow[controlnet_apply_node]["inputs"]["strength"] = controlnet_strength
+                    logger.info(f"Set ControlNet strength {controlnet_strength}")
+            
+            # Apply lora_strength if provided  
+            if lora_strength is not None:
+                lora_node = next((nid for nid, n in workflow.items() if n.get("class_type") == "LoraLoader"), None)
+                if lora_node:
+                    workflow[lora_node]["inputs"]["strength_model"] = lora_strength
+                    workflow[lora_node]["inputs"]["strength_clip"] = lora_strength
+                    logger.info(f"Set LoRA strength {lora_strength}")
             
             # Apply source_image to LoadImage node if provided
             if source_image and "source_image" in params:

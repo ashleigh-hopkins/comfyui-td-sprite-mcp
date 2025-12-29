@@ -32,7 +32,11 @@ def generate_image(
     negative_suffix: str = "",
     seed: int = None,
     remove_background: bool = True,
-    source_image: str = None
+    source_image: str = None,
+    cfg: float = None,
+    steps: int = None,
+    controlnet_strength: float = None,
+    lora_strength: float = None
 ) -> dict:
     """
     Generate an image using ComfyUI.
@@ -48,6 +52,10 @@ def generate_image(
         seed: Random seed for reproducible generation (optional)
         remove_background: Apply AI-powered background removal (default: True)
         source_image: Path to source image for img2img/animation (optional)
+        cfg: CFG scale for prompt adherence (default: 7.0-7.5, higher=more strict)
+        steps: Sampling steps (default: 25, more=refined)
+        controlnet_strength: ControlNet influence 0-1 (default: 0.5, lower=more freedom)
+        lora_strength: LoRA strength 0-1 (default: 0.8-0.9)
     
     Returns:
         Dictionary with image_url or error message
@@ -64,7 +72,11 @@ def generate_image(
             negative_suffix=negative_suffix,
             seed=seed,
             remove_background=remove_background,
-            source_image=source_image
+            source_image=source_image,
+            cfg=cfg,
+            steps=steps,
+            controlnet_strength=controlnet_strength,
+            lora_strength=lora_strength
         )
         logger.info(f"Generated image URL: {image_url}")
         return {"image_url": image_url, "success": True}
