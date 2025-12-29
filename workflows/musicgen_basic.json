@@ -1,0 +1,29 @@
+{
+  "1": {
+    "inputs": {
+      "model_size": "small",
+      "duration": 15.0,
+      "guidance_scale": 3.0,
+      "do_sample": true,
+      "max_new_tokens": 256,
+      "seed": 42,
+      "prompt": "upbeat whimsical cat theme tower defense game music, playful synths, bouncy rhythm"
+    },
+    "class_type": "HuggingFaceMusicGen",
+    "_meta": {
+      "title": "MusicGen Generator"
+    }
+  },
+  "2": {
+    "inputs": {
+      "audio": ["1", 0],
+      "filename_prefix": "musicgen_output",
+      "format": "wav",
+      "quality": "320k"
+    },
+    "class_type": "SaveAudioStandalone",
+    "_meta": {
+      "title": "Save Audio"
+    }
+  }
+}

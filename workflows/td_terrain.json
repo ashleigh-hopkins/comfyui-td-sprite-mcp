@@ -1,0 +1,76 @@
+{
+  "3": {
+    "inputs": {
+      "seed": 123456,
+      "steps": 25,
+      "cfg": 7.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": ["14", 0],
+      "positive": ["15", 0],
+      "negative": ["7", 0],
+      "latent_image": ["5", 0]
+    },
+    "class_type": "KSampler"
+  },
+  "4": {
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple"
+  },
+  "5": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage"
+  },
+  "6": {
+    "inputs": {
+      "text": "USER_PROMPT, overhead view, top-down perspective, pixel art style, colorful 2D game art, clean pixel art, tower defense game terrain, viewed from above, isolated on white background, game asset, terrain feature",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "7": {
+    "inputs": {
+      "text": "characters, people, animals, creatures, side view, front view, profile, realistic, 3d render, photograph, photorealistic, blurry, complex background, busy, text, watermark, signature, bad anatomy, deformed, ugly",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "8": {
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    },
+    "class_type": "VAEDecode"
+  },
+  "9": {
+    "inputs": {
+      "filename_prefix": "td_terrain",
+      "images": ["8", 0]
+    },
+    "class_type": "SaveImage"
+  },
+  "14": {
+    "inputs": {
+      "lora_name": "pixel_art_xl_lora.safetensors",
+      "strength_model": 0.9,
+      "strength_clip": 0.9,
+      "model": ["4", 0],
+      "clip": ["4", 1]
+    },
+    "class_type": "LoraLoader"
+  },
+  "15": {
+    "inputs": {
+      "text": "USER_PROMPT, overhead view, top-down perspective, pixel art style, colorful 2D game art, clean pixel art, tower defense game terrain, viewed from above, isolated on white background, game asset, terrain feature",
+      "clip": ["14", 1]
+    },
+    "class_type": "CLIPTextEncode"
+  }
+}

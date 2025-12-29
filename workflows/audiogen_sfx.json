@@ -1,0 +1,29 @@
+{
+  "1": {
+    "inputs": {
+      "model_size": "medium",
+      "duration": 5.0,
+      "guidance_scale": 3.0,
+      "do_sample": true,
+      "max_new_tokens": 256,
+      "seed": 42,
+      "prompt": "cat meow sound effect"
+    },
+    "class_type": "HuggingFaceAudioGen",
+    "_meta": {
+      "title": "AudioGen SFX Generator"
+    }
+  },
+  "2": {
+    "inputs": {
+      "audio": ["1", 0],
+      "filename_prefix": "audiogen_sfx",
+      "format": "wav",
+      "quality": "320k"
+    },
+    "class_type": "SaveAudioStandalone",
+    "_meta": {
+      "title": "Save Audio"
+    }
+  }
+}

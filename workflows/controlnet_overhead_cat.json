@@ -1,0 +1,110 @@
+{
+  "3": {
+    "inputs": {
+      "seed": 789012,
+      "steps": 25,
+      "cfg": 7.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": ["14", 0],
+      "positive": ["13", 0],
+      "negative": ["13", 1],
+      "latent_image": ["5", 0]
+    },
+    "class_type": "KSampler"
+  },
+  "4": {
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple"
+  },
+  "5": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage"
+  },
+  "6": {
+    "inputs": {
+      "text": "pixel art, cute orange tabby cat archer character, overhead view, top-down perspective, standing upright on two legs, slim athletic build, well-proportioned body, holding bow and arrow, tower defense game sprite, colorful 2D game art, MapleStory style, clean pixel art, viewed from above",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "7": {
+    "inputs": {
+      "text": "side view, front view, profile, realistic, 3d render, photograph, photorealistic, blurry, background, scenery, ground, grass, text, watermark, signature, bad anatomy, deformed, ugly, fat, overweight, big butt, disproportionate",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "8": {
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    },
+    "class_type": "VAEDecode"
+  },
+  "9": {
+    "inputs": {
+      "filename_prefix": "overhead_cat",
+      "images": ["8", 0]
+    },
+    "class_type": "SaveImage"
+  },
+  "10": {
+    "inputs": {
+      "image": "image copy 2.png",
+      "upload": "image"
+    },
+    "class_type": "LoadImage"
+  },
+  "11": {
+    "inputs": {
+      "low_threshold": 80,
+      "high_threshold": 180,
+      "resolution": 1024,
+      "image": ["10", 0]
+    },
+    "class_type": "CannyEdgePreprocessor"
+  },
+  "12": {
+    "inputs": {
+      "control_net_name": "controlnet-canny-sdxl.safetensors"
+    },
+    "class_type": "ControlNetLoader"
+  },
+  "13": {
+    "inputs": {
+      "strength": 0.5,
+      "start_percent": 0.0,
+      "end_percent": 1.0,
+      "positive": ["15", 0],
+      "negative": ["7", 0],
+      "control_net": ["12", 0],
+      "image": ["11", 0]
+    },
+    "class_type": "ControlNetApplyAdvanced"
+  },
+  "14": {
+    "inputs": {
+      "lora_name": "pixel_art_xl_lora.safetensors",
+      "strength_model": 0.8,
+      "strength_clip": 0.8,
+      "model": ["4", 0],
+      "clip": ["4", 1]
+    },
+    "class_type": "LoraLoader"
+  },
+  "15": {
+    "inputs": {
+      "text": "pixel art, cute orange tabby cat archer character, overhead view, top-down perspective, standing upright on two legs, slim athletic build, well-proportioned body, holding bow and arrow, tower defense game sprite, colorful 2D game art, MapleStory style, clean pixel art, viewed from above",
+      "clip": ["14", 1]
+    },
+    "class_type": "CLIPTextEncode"
+  }
+}

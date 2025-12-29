@@ -1,0 +1,82 @@
+{
+  "3": {
+    "inputs": {
+      "seed": 123456,
+      "steps": 25,
+      "cfg": 7.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.65,
+      "model": ["14", 0],
+      "positive": ["15", 0],
+      "negative": ["7", 0],
+      "latent_image": ["16", 0]
+    },
+    "class_type": "KSampler"
+  },
+  "4": {
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple"
+  },
+  "6": {
+    "inputs": {
+      "text": "USER_PROMPT, overhead view, top-down perspective, pixel art style, colorful 2D game art, clean pixel art, tower defense game sprite, animation frame",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "7": {
+    "inputs": {
+      "text": "side view, front view, realistic, 3d render, photograph, blurry, background, scenery, text, watermark, bad anatomy, deformed, ugly, multiple characters",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "8": {
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    },
+    "class_type": "VAEDecode"
+  },
+  "9": {
+    "inputs": {
+      "filename_prefix": "td_anim",
+      "images": ["8", 0]
+    },
+    "class_type": "SaveImage"
+  },
+  "10": {
+    "inputs": {
+      "image": "base_sprite.png",
+      "upload": "image"
+    },
+    "class_type": "LoadImage"
+  },
+  "14": {
+    "inputs": {
+      "lora_name": "pixel_art_xl_lora.safetensors",
+      "strength_model": 0.9,
+      "strength_clip": 0.9,
+      "model": ["4", 0],
+      "clip": ["4", 1]
+    },
+    "class_type": "LoraLoader"
+  },
+  "15": {
+    "inputs": {
+      "text": "USER_PROMPT, overhead view, top-down perspective, pixel art style, colorful 2D game art, clean pixel art, tower defense game sprite, animation frame",
+      "clip": ["14", 1]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "16": {
+    "inputs": {
+      "pixels": ["10", 0],
+      "vae": ["4", 2]
+    },
+    "class_type": "VAEEncode"
+  }
+}
